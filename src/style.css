@@ -1,0 +1,426 @@
+/* The site's stylesheet is switched off on these pages; this is the whole design. */
+
+html.cog-min {
+  color-scheme: light dark;
+  --bg: light-dark(#fdfdfc, #111110);
+  --text: light-dark(#21201c, #eeeeec);
+  --muted: light-dark(#6f6e69, #9b9a95);
+  --hover: light-dark(#f4f3f2, #1c1c1a);
+  --line: light-dark(#e6e5e1, #2c2c29);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --top: clamp(32px, 10vh, 112px);
+  background: var(--bg);
+  /* The site's menu hides page scroll; keep the scrollbar's space so nothing jumps sideways. */
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+html.cog-min[data-cog-theme="light"] { color-scheme: light; }
+html.cog-min[data-cog-theme="dark"] { color-scheme: dark; }
+
+.cog-min body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.6 "Cog Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.cog-min :is(h1, h2, h3, h4) { font-size: 1em; font-weight: 500; line-height: 1.4; margin: 0; }
+.cog-min p { margin: 0 0 12px; }
+.cog-min a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.cog-min .bold { font-weight: 500; }
+.cog-min :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Everything that is not part of the minimal page */
+.cog-min :is(#content_header, #content_breadcrumb, #content_navigation, #header_nav, #panel,
+  #shortcut_wrapper, #menu, #theme, #sites),
+.cog-min #content_wrapper > section:has(.six_boxes) { display: none; }
+
+/* Header */
+.cog-min :is(#header, #content, #footer) {
+  display: block;
+  box-sizing: border-box;
+  max-width: 692px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+.cog-min #header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  /* The site's scroll script sets an inline margin-top for its own sticky menu. */
+  margin-top: 0 !important;
+  padding-top: var(--top);
+  padding-bottom: 64px;
+}
+.cog-min #header_title a { font-weight: 500; text-decoration: none; }
+.cog-min #header_tools ul { display: flex; align-items: center; gap: 4px; margin: 0 -11.5px 0 0; padding: 0; list-style: none; }
+.cog-min #header_tools :is(.cog-item, #user) { display: flex; }
+.cog-min #header_tools :is(a, button) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cog-min #header_tools #user i { display: grid; place-items: center; width: 100%; height: 100%; }
+.cog-min .cog-icon { display: block; width: 18px; height: 18px; overflow: visible; }
+
+/* Sun to moon */
+.cog-min .cog-sun { --duration: 300ms; --step: 50ms; --ease: cubic-bezier(0.22, 1, 0.36, 1); --pop: cubic-bezier(0.34, 1.3, 0.64, 1); }
+.cog-min .cog-sun :is(.cog-sun-rays, .cog-sun-ray, .cog-sun-body, .cog-sun-disc, .cog-sun-bite) { transform-box: view-box; transform-origin: 9px 9px; }
+.cog-min .cog-sun-rays { transition: transform var(--duration) var(--ease); }
+.cog-min .cog-sun-ray {
+  transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
+  transition-delay: calc(var(--step) * 2 + var(--ray) * var(--step) / 3);
+}
+.cog-min .cog-sun-disc { transition: transform var(--duration) var(--pop); }
+.cog-min .cog-sun-body { transition: transform var(--duration) var(--ease); }
+.cog-min .cog-sun-bite { transform: translate(7px, -7px); transition: transform calc(var(--duration) * 0.8) var(--ease); }
+[data-cog-theme="dark"].cog-min .cog-sun-rays { transform: rotate(-45deg); }
+[data-cog-theme="dark"].cog-min .cog-sun-ray { opacity: 0; transform: scale(0.5); transition-duration: calc(var(--duration) * 0.6); transition-delay: 0s; }
+[data-cog-theme="dark"].cog-min .cog-sun-disc { transform: scale(2); transition-delay: var(--step); }
+[data-cog-theme="dark"].cog-min .cog-sun-body { transform: translate(0.4px, -0.4px); }
+[data-cog-theme="dark"].cog-min .cog-sun-bite { transform: none; transition-duration: var(--duration); transition-delay: calc(var(--step) / 2); }
+
+/* Search: the field opens leftwards and the magnifier rides its left edge */
+.cog-min .cog-search { --width: min(280px, calc(100vw - 144px)); position: relative; margin: 0; }
+.cog-min .cog-search input[type="search"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--width);
+  height: 36px;
+  padding: 0 12px 0 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--hover);
+  outline: 0;
+  appearance: none;
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 0 calc(100% - 36px) round 10px);
+  transition: clip-path 250ms var(--ease-drawer), opacity 150ms ease 100ms, visibility 0s 250ms;
+}
+.cog-min .cog-search[data-open] input[type="search"] {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 round 10px);
+  transition-delay: 0s;
+}
+.cog-min .cog-search input::-webkit-search-cancel-button { display: none; }
+.cog-min .cog-search button { position: relative; transition: translate 250ms var(--ease-drawer), transform 160ms var(--ease-out), background-color 160ms ease; }
+.cog-min .cog-search[data-open] button { translate: calc(36px - var(--width)) 0; }
+.cog-min #header_tools .cog-search[data-open] button:hover { background: none; }
+.cog-min .cog-search[data-instant] :is(input[type="search"], button) { transition: none; }
+
+/* Soft blur where content scrolls out of view (recipe from dhrv.pw) */
+.cog-min .cog-edge {
+  --direction: to bottom;
+  position: fixed;
+  inset-inline: 0;
+  z-index: 80;
+  height: 64px;
+  pointer-events: none;
+  background: linear-gradient(var(--direction), var(--bg), transparent);
+  -webkit-mask-image: linear-gradient(var(--direction), black 50%, transparent);
+  mask-image: linear-gradient(var(--direction), black 50%, transparent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.cog-min .cog-edge-top { top: 0; }
+.cog-min .cog-edge-bottom { --direction: to top; bottom: 0; }
+/* The top one only appears once something can be underneath it. */
+@supports (animation-timeline: scroll()) {
+  .cog-min .cog-edge-top { animation: cog-appear linear both; animation-timeline: scroll(root); animation-range: 0 64px; }
+}
+@keyframes cog-appear { from { opacity: 0; } }
+
+/* Vertretungsplan, in reach until the footer, where it comes to rest */
+.cog-min .cog-dock {
+  position: sticky;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  max-width: 692px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  pointer-events: none;
+}
+.cog-min .cog-vtp {
+  pointer-events: auto;
+  padding: 8px 18px;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, var(--bg));
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.cog-min .cog-vtp:active { transform: scale(0.97); }
+/* Wide enough to share a row with the footer links. */
+@media (min-width: 560px) {
+  .cog-min .cog-dock { height: 40px; align-items: center; margin-block: 14px -54px; }
+}
+
+/* Buttons and links that behave like buttons */
+.cog-min button { transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.cog-min button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .cog-min #header_tools :is(a, button):hover { background: var(--hover); color: var(--text); }
+  .cog-min a:hover { text-decoration-color: currentColor; }
+  .cog-min .cog-vtp:hover { background: var(--hover); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cog-min button, .cog-min .cog-vtp { transition-property: background-color; }
+  .cog-min .cog-search input[type="search"] { clip-path: none !important; transition: opacity 200ms ease, visibility 0s 200ms; }
+  .cog-min .cog-search[data-open] input[type="search"] { transition-delay: 0s; }
+  .cog-min .cog-search button { transition-property: background-color; }
+  .cog-min .cog-sun * { transition-property: opacity !important; }
+}
+
+/* News slideshow (the site's own slick setup) */
+.cog-min #content_wrapper h2 { margin-bottom: 20px; color: var(--muted); }
+.cog-min #content_wrapper > section { margin-bottom: 72px; }
+/* The page ships its own inline padding here, which pushed Termine 30px to the right. */
+.cog-min .column_wrapper { margin: 0; padding: 0; overflow: visible; }
+.cog-min .box_wrapper { min-width: 0; margin: 0; padding: 0; }
+.cog-min .box_wrapper .box_image {
+  float: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--hover) center / cover;
+}
+.cog-min .box_wrapper .box_text { margin: 0; overflow-wrap: break-word; }
+.cog-min .box_text h3 { margin-bottom: 4px; }
+.cog-min .box_text p { color: var(--muted); }
+.cog-min .box_text a { font-size: 1em !important; font-style: normal !important; font-weight: 400 !important; }
+.cog-min .box_text .fa { display: none; }
+/* News switcher: a column of dots beside the picture and text */
+.cog-min .box_wrapper.slick-slider { position: relative; margin: 0; container-type: inline-size; }
+.cog-min .box_wrapper .slick-dots {
+  position: absolute;
+  /* Centred on the 16:9 picture, not on picture and text together. */
+  top: 0;
+  bottom: auto;
+  height: 56.25cqw;
+  justify-content: center;
+  left: calc(100% + 4px);
+  display: flex;
+  flex-direction: column;
+  width: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cog-min .box_wrapper .slick-dots li { width: 16px; height: 22px; margin: 0; padding: 0; }
+.cog-min .box_wrapper .slick-dots li button { position: relative; width: 16px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cog-min .box_wrapper .slick-dots li button::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 6px;
+  height: 18px;
+  background: var(--text);
+  opacity: 0.3;
+  clip-path: inset(6px 0 round 3px);
+  transition: clip-path 250ms var(--ease-out), opacity 250ms ease;
+}
+.cog-min .box_wrapper .slick-dots li.slick-active button::before { opacity: 1; clip-path: inset(0 round 3px); }
+@media (hover: hover) and (pointer: fine) {
+  .cog-min .box_wrapper .slick-dots li:not(.slick-active) button:hover::before { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cog-min .box_wrapper .slick-dots li button::before { transition-property: opacity; }
+}
+
+/* Termine */
+.cog-min #events { float: none; width: auto; }
+.cog-min #events h3 { margin: 32px 0 4px; }
+.cog-min #events h2 + h3 { margin-top: 0; }
+.cog-min #events .cog-event { display: flex; gap: 16px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cog-min .cog-date { flex: 0 0 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: var(--hover); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.cog-min .cog-day { font-size: 16px; font-weight: 500; }
+.cog-min .cog-month { font-size: 11px; color: var(--muted); }
+.cog-min .cog-event-body { display: flex; flex-direction: column; justify-content: center; min-width: 0; overflow-wrap: break-word; line-height: 1.45; }
+.cog-min .cog-event-meta { font-size: 13px; color: var(--muted); }
+.cog-min #events .fa { display: none; }
+.cog-min #events a button { margin-top: 16px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer; }
+
+/* Vertretungsplan */
+.cog-min.cog-plan #content_container { max-width: none; }
+.cog-min #content_info { display: none; }
+.cog-min .cog-plan-title { margin-bottom: 24px; }
+.cog-min .cog-plan-title h1 { font-size: 20px; }
+.cog-min .cog-plan-title p { margin: 0; }
+.cog-min .selection { margin: 0 0 8px !important; }
+.cog-min.cog-plan p.seite { margin: 40px 0 8px; color: var(--muted); }
+.cog-min.cog-plan p.seite:not(:has(*)):empty { display: none; }
+.cog-min.cog-plan hr { display: none; }
+.cog-min.cog-plan #content_container :is(p:empty, br) { display: none; }
+.cog-min.cog-plan #content_container h3 { margin-top: 32px; }
+.cog-min .cog-notice { margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--hover); }
+.cog-min .cog-notice summary { font-weight: 500; cursor: pointer; }
+.cog-min .cog-notice .cog-facts li { border: 0; padding: 2px 0; }
+.cog-min .cog-notice .cog-fact-name { font-weight: 400; }
+.cog-min :is(.cog-lessons, .cog-facts) { margin: 0; padding: 0; list-style: none; }
+.cog-min .cog-group { margin-top: 24px; }
+.cog-min.cog-plan #content_container .cog-group h3 { margin: 0; }
+.cog-min .cog-lessons .cog-event { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cog-min .cog-cancelled .cog-event-title { color: light-dark(#c62a2f, #ff9592); font-weight: 500; }
+.cog-min .cog-facts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cog-min .cog-fact-name { font-weight: 500; }
+
+/* Footer: legal links only */
+.cog-min #footer { padding-block: 24px 88px; font-size: 13px; color: var(--muted); }
+.cog-min #footer_first,
+.cog-min .footer_column:not(:has(a[href="/ueber/impressum/"])),
+.cog-min .footer_column h3,
+.cog-min .footer_column li:not(:has(a[href="/ueber/impressum/"], a[href="/ueber/datenschutz/"], .cog-original)) { display: none; }
+.cog-min .footer_column ul { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cog-min .footer_column .cog-original { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* Search and login overlays (opened by the site's own script) */
+.cog-min .window_wrapper { display: none; position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--bg); }
+.cog-min .window { position: relative; box-sizing: border-box; max-width: 692px; margin: 0 auto; padding: var(--top) 24px 48px; transition: opacity 200ms var(--ease-out); }
+/* The script fades the backdrop. Nothing moves: title and close button stay on the header's lines. */
+@starting-style {
+  .cog-min .window { opacity: 0; }
+}
+.cog-min .window h2 { margin-bottom: 64px; line-height: 36px; }
+.cog-min .window .window_close { position: absolute; top: var(--top); right: 10.75px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--muted); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.cog-min .window .window_close:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .cog-min .window .window_close:hover { background: var(--hover); color: var(--text); }
+}
+.cog-min [data-type="search"] :is(p, h3) { display: none; }
+
+/* User menu */
+.cog-min [data-type="loginout"] table { width: 100%; margin-bottom: 24px; border-collapse: collapse; }
+.cog-min [data-type="loginout"] :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.cog-min [data-type="loginout"] th { color: var(--muted); font-weight: 400; }
+.cog-min [data-type="loginout"] td { text-align: right; overflow-wrap: anywhere; }
+
+/* Forms */
+.cog-min input:is([type="text"], [type="password"], [type="search"]) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* smaller makes Safari zoom */
+}
+.cog-min button[type="submit"] {
+  width: 100%;
+  height: 40px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.cog-min button[type="submit"] .fa { display: none; }
+.cog-min input:is([type="radio"], [type="checkbox"]) { accent-color: var(--text); }
+
+/* Login */
+.cog-min :is(#content_container, .window) p:has(+ p + form) { display: none; }
+.cog-min :is(#content_container, .window) p:has(+ form) { color: var(--muted); font-size: 13px; }
+.cog-min #content_container h2 { margin-bottom: 24px; }
+.cog-min #content_container { max-width: 360px; }
+.cog-min .selection { display: flex; gap: 4px; }
+.cog-min .selection_item { flex: 1; width: auto !important; text-align: center; }
+.cog-min .selection_item input { position: absolute; opacity: 0; }
+.cog-min .selection_item label { display: block; padding: 4px 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.cog-min .selection_item input:checked + label { background: var(--hover); color: var(--text); }
+.cog-min .selection_item input:focus-visible + label { outline: 2px solid var(--text); }
+.cog-min #teacherMsLogin { display: none; }
+.cog-min #officeLoginBtn a { display: inline-block; padding: 6px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.cog-min #officeLoginBtn img { display: block; height: 28px; }
+.cog-min #officeLoginHR { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+/* Cookie banner: the site's own buttons and script, laid out like a Sonner toast. Never auto-accepted.
+   The script slides it open by height; that is overridden so it can move on transform instead. */
+.cog-min #cookie_notification {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  left: 16px;
+  z-index: 200;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: auto;
+  max-width: 356px;
+  height: auto !important;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto !important;
+  margin: 0 0 0 auto !important;
+  padding: 16px !important;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  font-size: 13px;
+  line-height: 1.5;
+  transition: transform 400ms ease, opacity 400ms ease;
+}
+/* The script shows it with an inline display: block. */
+.cog-min #cookie_notification[style*="display: block"] { display: flex !important; }
+@starting-style {
+  .cog-min #cookie_notification[style*="display: block"] { transform: translateY(100%); opacity: 0; }
+}
+.cog-min #cookie_notification[data-closing] { transform: translateY(100%); opacity: 0; pointer-events: none; transition-duration: 200ms; }
+.cog-min.cog-plan #cookie_notification { bottom: 16px; }
+.cog-min #cookie_notification p { flex: 1 0 100%; margin: 0; color: var(--muted); }
+.cog-min #cookie_notification p .bold { color: var(--text); }
+.cog-min #cookie_notification p br:last-of-type { display: none; }
+.cog-min #cookie_notification p a { display: table; margin-top: 4px; color: var(--text); }
+.cog-min #cookie_dismiss_button { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.cog-min #cookie_dismiss_button + p { padding-right: 24px; }
+.cog-min #cookie_settings_view { flex: 1 0 100%; border-top: 1px solid var(--line); }
+.cog-min #cookie_settings_view .fancy_checkbox { position: relative; margin: 0; border-bottom: 1px solid var(--line); }
+.cog-min #cookie_settings_view label { display: block; padding: 10px 44px 10px 0; cursor: pointer; }
+.cog-min #cookie_settings_view input { position: absolute; top: 50%; right: 0; z-index: 1; appearance: none; width: 32px; height: 18px; margin: -9px 0 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: background-color 150ms ease; }
+.cog-min #cookie_settings_view input::before { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); transition: transform 150ms var(--ease-out); }
+.cog-min #cookie_settings_view input:checked { background: var(--text); }
+.cog-min #cookie_settings_view input:checked::before { transform: translateX(14px); }
+.cog-min #cookie_settings_view input:disabled { opacity: 0.4; cursor: default; }
+.cog-min #cookie_notification > button { flex: 1 1 auto; height: 32px; margin: 4px 0 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+.cog-min #cookie_notification > #cookie_accept_button { border-color: var(--text); background: var(--text); color: var(--bg); }
+.cog-min .checkmark { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cog-min #cookie_dismiss_button:hover { background: var(--hover); color: var(--text); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cog-min #cookie_notification { transform: none !important; transition-property: opacity; }
+  .cog-min #cookie_settings_view input::before { transition: none; }
+}

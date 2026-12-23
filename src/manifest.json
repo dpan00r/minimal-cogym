@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal COG",
+  "version": "1.0.0",
+  "description": "Eine ruhigere Ansicht für carl-orff-gym.de. Inoffiziell.",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "minimal-cogym@addon",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inter.woff2"
+      ],
+      "matches": [
+        "https://www.carl-orff-gym.de/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.carl-orff-gym.de/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
