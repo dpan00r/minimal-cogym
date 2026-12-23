@@ -1,8 +1,6 @@
 # Minimal cogym.de
 
-*An unofficial, calmer view for carl-orff-gym.de. Not provided by the school.*
-
-A browser extension that restyles the website of the Carl-Orff-Gymnasium: less clutter, a dark mode and a readable Vertretungsplan. There is no official store listing yet, so you install it from a build.
+An unofficial browser extension that gives [carl-orff-gym.de](https://www.carl-orff-gym.de/), the website of the Carl-Orff-Gymnasium, a calmer view: less clutter, a dark mode and a readable Vertretungsplan. It is not provided by the school. There is no official store listing yet, so you install it from a build.
 
 ## What it changes
 
