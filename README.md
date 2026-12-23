@@ -6,6 +6,8 @@ A browser extension that restyles the website of the Carl-Orff-Gymnasium: less c
 
 ## What it changes
 
+The changes are very minimal and clean:
+
 - New design for the home page, the login page and the Vertretungsplan
 - Light and dark theme, following your system until you pick one
 - Upcoming dates grouped by month, double lessons merged into one entry
@@ -43,6 +45,10 @@ node build.mjs   # writes dist/extension/ (Firefox) and dist/chromium/
 ## Development
 
 `node dev.mjs` builds a dev version with live CSS reload. It uses a background service worker, so it runs in Chromium browsers, not Firefox. Reload the extension after changing `content.js`, and run `node build.mjs` again before packaging.
+
+## License
+
+[MIT](LICENSE). The bundled font has its own license, see below.
 
 ## Credits
 
