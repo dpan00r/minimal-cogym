@@ -2,10 +2,11 @@
   "manifest_version": 3,
   "name": "Minimal COG",
   "version": "1.0.0",
-  "description": "Eine ruhigere Ansicht für carl-orff-gym.de. Inoffiziell.",
+  "description": "A calmer view for carl-orff-gym.de. Unofficial.",
   "icons": {
-    "48": "icon.svg",
-    "96": "icon.svg"
+    "48": "icons/48.png",
+    "96": "icons/96.png",
+    "128": "icons/128.png"
   },
   "browser_specific_settings": {
     "gecko": {
