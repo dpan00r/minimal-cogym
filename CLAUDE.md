@@ -8,7 +8,7 @@ Minimal COG is an unofficial Manifest V3 browser extension that restyles [www.ca
 
 ```sh
 node build.mjs                                        # release builds: dist/extension/ (Firefox), dist/chromium/
-(cd dist/extension && zip -r ../minimal-cogym-1.0.0-firefox.zip .)   # package; same for dist/chromium
+(cd dist/extension && zip -r ../minimal-cogym-<version>-firefox.zip .)   # package; same for dist/chromium
 node dev.mjs                                          # dev build + CSS server on 127.0.0.1:5173
 node --check src/content.js                           # syntax check; there are no tests or linter
 ```

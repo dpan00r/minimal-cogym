@@ -73,8 +73,12 @@
   };
 
   // One icon family: 18px box, 1.5 stroke, round caps.
+  // Parsed into nodes, because add-on review flags assigning a built string to innerHTML.
   const icon = (className, body) =>
-    `<svg class="cog-icon ${className}" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+    new DOMParser().parseFromString(
+      `<svg xmlns="http://www.w3.org/2000/svg" class="cog-icon ${className}" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`,
+      "image/svg+xml",
+    ).documentElement;
 
   const rays = [
     "M9 3V1.5", "M13.243 4.757l1.06-1.06", "M15 9h1.5", "M13.243 13.243l1.06 1.06",
@@ -105,7 +109,7 @@
       placeholder="Suchen …" aria-label="Suche">`;
     const input = form.querySelector("input");
     const toggle = button("", "cog-search-toggle", () => {});
-    toggle.innerHTML = searchIcon;
+    toggle.append(searchIcon);
     form.append(toggle);
 
     const setOpen = (open, instant) => {
@@ -147,7 +151,7 @@
 
     const themeButton = button("", "cog-theme", toggleTheme);
     themeButton.setAttribute("aria-label", "Hell oder dunkel");
-    themeButton.innerHTML = themeIcon;
+    themeButton.append(themeIcon);
     tools.querySelector("#search")?.remove();
     tools.append(item(search()), item(themeButton));
 
@@ -156,7 +160,7 @@
     const glyph = account?.querySelector("i");
     if (glyph) {
       glyph.className = "";
-      glyph.innerHTML = userIcon;
+      glyph.replaceChildren(userIcon);
       const link = account.querySelector("a");
       link.setAttribute("aria-label", "Benutzerkonto");
       // Enter on the link would otherwise miss the <i> the site's script listens on.
@@ -370,7 +374,7 @@
 
   // The site's close buttons are bare divs: same icon everywhere, and reachable by keyboard.
   const closeButton = (close) => {
-    close.innerHTML = icon("", '<path d="M5 5l8 8M13 5l-8 8"/>');
+    close.replaceChildren(icon("", '<path d="M5 5l8 8M13 5l-8 8"/>'));
     close.tabIndex = 0;
     close.setAttribute("role", "button");
     close.setAttribute("aria-label", "Schließen");

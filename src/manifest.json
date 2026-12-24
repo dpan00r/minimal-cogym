@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Minimal COG",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A calmer view for carl-orff-gym.de. Unofficial.",
   "icons": {
     "48": "icons/48.png",
